@@ -105,7 +105,9 @@ function Login(){
                         <Link to="/signup">Sign Up</Link>
                     </p>
                     <br></br>
-                    <a href="#"> Forget Password </a>
+                    <p>
+                    <Link to = "/forget-password"> Forget Password </Link>
+                    </p>
                 </div>
 
             </form>

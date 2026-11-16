@@ -28,7 +28,23 @@
     overflow-x: hidden;
     padding: 10px;
 }
+.history-header{
+    display: flex;
+    justify-content: space-between;
+}
 
+.history button{
+    background: transparent;
+    border: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: large;
+}
+
+.history button:hover{
+    text-decoration: underline;
+}
 
 
 .profile-content h3{

@@ -3,6 +3,7 @@ import {useNavigate} from 'react-router-dom';
 import {Link} from 'react-router-dom'
 import '../css/Profile.css'
 import Divider from '@mui/material/Divider';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import FavoriteButton from '../components/FavoriteButton'
 import SavedForLaterButton from '../components/SavedForLaterButton'
 import RecipeCard from '../components/RecipeCard'
@@ -15,15 +16,29 @@ function Profile({history,setHistory,favorites,setFavorites,savedforlater,setSav
  const label = { slotProps: { input: { 'aria-label': 'Checkbox demo' } } };
 
     useEffect(() =>{
-    const viewed = JSON.parse(localStorage.getItem("clickHistory"))
+    const viewed = JSON.parse(localStorage.getItem("clickHistory")) ||[]
     setHistory(viewed);
     },[]);
+
+    const clearHistory = () =>{
+        localStorage.removeItem("clickHistory")
+        setHistory([]);
+    } 
 
     return(
         <div className = "profile-page">
             <div className = "track-list">
                 <div className="history">
-                    <h1>Recent History </h1>
+                    <div className = "history-header">
+                        <h1>Recent History </h1>
+                        <span>
+                       
+                        <button onClick = {clearHistory}>
+                             <DeleteForeverIcon />
+                            clear history
+                        </button>
+                        </span>
+                    </div>
                     <Divider sx={{backgroundColor:"rgb(89,54,45)"}} />
                     {history.length === 0 ?(
                         <p>Empty History</p>

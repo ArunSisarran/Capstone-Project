@@ -74,7 +74,7 @@ function ChangePassword(){
                         required:"Current Password is required",
                         })}
                     />
-                    <EmailIcon className="icons" />
+                    {/*<EmailIcon className="icons" />*/}
                     <p>{errors.password?.message}</p>
                 </div>
 
@@ -88,13 +88,16 @@ function ChangePassword(){
                             pattern:{message:"Invalid password.Please re-enter!"},
                         })}
                     />
-                    <LockIcon className="icons" />
+                    {/*<LockIcon className="icons" />*/}
                     <p>{errors.password?.message}</p>
                 </div>
 
 
                 {success && (
-                    <p style={{color:"green"}}> Login successful!</p>
+                    <p style={{color:"green"}}> Change password successful!</p>
+                )}
+                {error && (
+                    <p style={{color:"red"}}> Change password failed!</p>
                 )}
 
                 <div className="submit-container">

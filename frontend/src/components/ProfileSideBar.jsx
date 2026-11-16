@@ -4,17 +4,52 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import {useNavigate} from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import {useAuth} from '../context/AuthContext'
-
+import {base_url} from '../api/api.js'
 
 function ProfileSideBar(){
-    const navigate = useNavigate();
 
     const {user, isLoggedIn,loading} = useAuth();
-
-
      if (loading) return <p>Loading...</p>;
 
+    const [edit, setEdit] = useState(false);
+    const [email,setNewEmail] = useState("");
+
+   const handleSaved = async() => {
+
+    const savedToken = localStorage.getItem("token")
+
+    try{
+
+        const response = await fetch (
+            `${base_url}/users/me`,
+            {
+            method : "PATCH",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization: `Bearer ${savedToken}`,
+            },
+             body: JSON.stringify({email:email}),
+        });  
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error("Failed to change password");
+        }
+    
+    setNewEmail(data.email);
+    setEdit(false);
+
+    } catch (error){
+        console.error(error.message);
+    }
+
+    
+    };    
+
     //navigate to other pages
+    const navigate = useNavigate();
+
     const handleHistoryPage = () => {
         navigate("/profile")
     };
@@ -44,6 +79,7 @@ function ProfileSideBar(){
                     id = "portrait-upload" 
                     type ="file" 
                     accept="image/*"
+                    disabled
                 />
 
                 <label htmlFor="portrait-upload">
@@ -58,7 +94,23 @@ function ProfileSideBar(){
                     
                         {
                             isLoggedIn ? (
-                                <h3>{user?.email}</h3>
+                                
+                                    edit?(
+                                        <>
+                                        <input 
+                                            value = {email}
+                                            onChange = {(e)=>setNewEmail(e.target.value)}
+                                        />
+                                        <button onClick = {handleSaved}>Save</button>
+                                        <button onClick = {()=>setEdit(false)}>Cancel</button>
+                                        </>
+                                    ):(
+                                        <>
+                                        <button onClick={()=>setEdit(true)}>Edit</button>
+                                        <h3>{user?.email}</h3>                            
+                                        </>
+                                    )
+                                
                             ):(
                                 <h3>Please Login</h3>
                             )

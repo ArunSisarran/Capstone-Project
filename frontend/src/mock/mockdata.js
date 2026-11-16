@@ -8,6 +8,8 @@ ingredientData:{
         {id:4, ingredient:"cooked ham"},
         {id:5, ingredient:"eggs"},
     ]
+    confidence: 0.5,
+    success: true
 },
 
 recommendations:[
