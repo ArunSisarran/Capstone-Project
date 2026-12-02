@@ -1,70 +1,89 @@
-.home{
-    max-width: 640px;
-    margin: 0 auto;
-    padding-inline: clamp(16px, 4vw, 32px);
-    padding-block: clamp(32px, 6vw, 72px) 64px;
+/* Hallmark · shape: app (kept routes), home recomposed as a Stage · genre: editorial · theme: Halftone (deal 1/3, seed phone-app-photograph-fridge-1b7f·07b698da·2026-12-01·r0) · redesign: full
+ * hero: Stage (/) · nav: ink bar, Ultra wordmark left, three links centre, the account right; a ruled bottom bar under 600px · footer: none, the app has no footer · imagery: the example fridge scan, recipe photographs from the API · signature: the example fridge scan printed on a vermilion screen, with how-it-works and each recipe's ingredients set as a can's ruled panel · halftone: cream
+ * axes: light/slab-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a fridge scanner could wear any skin; the finds are set as a can's ingredient panel so the scan result reads as a label */
+/* Hallmark · answered F4 · second ink · the seven category inks are the user's call (kept, re-mixed toward the paper), used only on ingredient chips */
+/* Hallmark · waive 39b · MUI outlined TextField at 56px on /login /signup /changeemail /changepassword · the floating label sits in the fieldset notch MUI sizes for 56px, shrinking it knocks the label off centre */
+/* Hallmark · waive 26b · disabled and active states live in theme.js MuiButton, MuiChip and MuiOutlinedInput overrides · the account header and tabs only use those themed MUI controls */
+/* Hallmark · waive 49b · recipe titles from TheMealDB import in the card h3 link, clamped to two lines by .recipe-card__title · a recipe name is a real phrase the app cannot shorten */
+/* Hallmark · dismissed 54 · the flagged Typography variant h2 renders a real h2 element, so each section has a true heading */
+/* Hallmark · dismissed F6 · .empty-state__icon holds an MUI icon glyph, never a number */
+/* Hallmark · dismissed 28a · recipe cards are a grid of equals fed by the API, the first card is below the fold on phones where the scan flow lands */
+/* Hallmark · dismissed 77 · the home route is the scan tool itself, a hero and one ruled panel is the whole job, the rest of the app is behind Recipes */
+/* Hallmark · reworded "What's in your fridge?" to "What’s in your fridge?" · F1 asks for typographic apostrophes */
+
+.home-hero{
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-block: var(--space-lg) var(--space-xl);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "scan" "how";
-    row-gap: 32px;
+    grid-template-areas: "head" "stage" "actions";
+    row-gap: var(--space-lg);
 }
 
+/* the stage sits right, the copy and its action left -Arun */
 @media (min-width: 900px){
-    .home{
-        max-width: 1200px;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-        grid-template-areas: "head scan" "how scan";
-        grid-template-rows: auto 1fr;
-        column-gap: clamp(40px, 6vw, 96px);
-        row-gap: 40px;
-        align-items: start;
+    .home-hero{
+        min-height: calc(100svh - var(--nav-height));
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        grid-template-rows: auto auto;
+        grid-template-areas: "head stage" "actions stage";
+        column-gap: var(--space-2xl);
+        row-gap: var(--space-xl);
+        align-content: center;
+        padding-block: var(--space-lg) var(--space-2xl);
     }
+    .home-head{ align-self: end; }
+    .home-actions{ align-self: start; }
 }
 
-.home-head{ grid-area: head; display: flex; flex-direction: column; gap: 16px; }
-.home-scan{ grid-area: scan; display: flex; flex-direction: column; }
-.home-how{ grid-area: how; }
+.home-head{ grid-area: head; display: flex; flex-direction: column; gap: var(--space-lg); }
+.home-actions{ grid-area: actions; display: flex; flex-direction: column; gap: var(--space-sm); }
 
-.home-lead{
-    font-size: 1.125rem;
-    color: var(--mui-palette-app-muted);
-    max-width: 40ch;
+.home-head h1{ max-width: 11ch; text-wrap: balance; }
+.home-lead{ color: var(--color-ink-2); max-width: 46ch; }
+
+/* the spot field the photo is printed on, dots fading in from its left edge -Arun */
+.home-stage{
+    grid-area: stage;
+    position: relative;
+    isolation: isolate;
+    align-self: center;
+    padding: var(--space-xl);
+    background-color: var(--color-accent);
+}
+
+.home-stage::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: var(--space-2xl);
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(var(--color-dot) var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / var(--halftone-size) var(--halftone-size);
+    mask: linear-gradient(to left, var(--color-ink), transparent);
 }
 
 .scan-frame{
     position: relative;
     width: 100%;
-    max-width: 100%;
     aspect-ratio: 4 / 3;
     display: grid;
     place-items: center;
-    border-radius: 20px;
-    background-color: var(--mui-palette-app-surface);
-    box-shadow: 0 1px 2px rgba(18, 49, 58, 0.06), 0 12px 32px rgba(18, 49, 58, 0.10);
     overflow: hidden;
+    background-color: var(--color-paper-2);
+    outline: var(--rule-hair) solid var(--color-ink);
+    outline-offset: calc(-1 * var(--rule-hair));
     cursor: pointer;
+    container-type: size;
 }
 
-.scan-frame::before{
-    --c: rgba(255, 255, 255, 0.95);
-    content: "";
-    position: absolute;
-    inset: 14px;
-    z-index: 2;
-    pointer-events: none;
-    background:
-        linear-gradient(var(--c), var(--c)) top left / 26px 3px no-repeat,
-        linear-gradient(var(--c), var(--c)) top left / 3px 26px no-repeat,
-        linear-gradient(var(--c), var(--c)) top right / 26px 3px no-repeat,
-        linear-gradient(var(--c), var(--c)) top right / 3px 26px no-repeat,
-        linear-gradient(var(--c), var(--c)) bottom left / 26px 3px no-repeat,
-        linear-gradient(var(--c), var(--c)) bottom left / 3px 26px no-repeat,
-        linear-gradient(var(--c), var(--c)) bottom right / 26px 3px no-repeat,
-        linear-gradient(var(--c), var(--c)) bottom right / 3px 26px no-repeat;
-    filter: drop-shadow(0 0 2px rgba(18, 49, 58, 0.55)) drop-shadow(0 1px 3px rgba(18, 49, 58, 0.35));
-}
-
-.scan-frame.is-dragging{ outline: 3px dashed var(--mui-palette-app-primary); outline-offset: 4px; }
+.scan-frame.is-dragging{ outline: var(--rule-bar) dashed var(--color-accent-ink); outline-offset: var(--space-xs); }
 .scan-frame.is-scanning{ cursor: progress; }
 
 .scan-frame__photo{
@@ -72,6 +91,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: saturate(1.1) contrast(1.06);
 }
 
 .scan-frame__photo--example{ object-position: 50% 50%; }
@@ -80,31 +100,20 @@
     position: absolute;
     z-index: 1;
     transform: translate(-50%, -50%);
-    font-size: clamp(0.75rem, 2.2vw, 0.875rem);
     pointer-events: none;
-}
-
-.scan-frame__pin .ingredient-tag{
-    font-size: inherit;
-    min-height: 0;
-    padding: 4px 10px;
-    box-shadow: 0 2px 8px rgba(18, 49, 58, 0.18);
 }
 
 .scan-frame__label{
     position: absolute;
     z-index: 3;
-    left: 50%;
-    bottom: 14px;
-    transform: translateX(-50%);
-    padding: 4px 12px;
-    border-radius: 999px;
-    background-color: color-mix(in srgb, var(--mui-palette-app-surface) 92%, transparent);
-    color: var(--mui-palette-app-primary);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    left: 0;
+    top: 0;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-size: var(--text-sm);
+    font-weight: 700;
     white-space: nowrap;
-    box-shadow: 0 1px 4px rgba(18, 49, 58, 0.15);
 }
 
 .scan-frame__drop{
@@ -113,13 +122,15 @@
     z-index: 2;
     display: grid;
     place-items: center;
-    background-color: color-mix(in srgb, var(--mui-palette-app-ink) 55%, transparent);
-    color: #FFFFFF;
-    font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 1.375rem;
+    padding: var(--space-lg);
+    background-color: var(--color-scrim);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.08;
+    text-align: center;
     opacity: 0;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--dur-short) var(--ease-out);
 }
 
 .scan-frame.is-dragging .scan-frame__drop{ opacity: 1; }
@@ -132,69 +143,103 @@
     .scan-frame.is-scanning::after{
         content: "";
         position: absolute;
-        inset: 0;
+        left: 0;
+        right: 0;
+        top: 0;
         z-index: 1;
-        background: linear-gradient(to bottom, transparent calc(100% - 40px), color-mix(in srgb, var(--mui-palette-app-primary) 35%, transparent) calc(100% - 3px), var(--mui-palette-app-primary) calc(100% - 3px));
-        transform: translateY(-100%);
-        animation: scan-sweep 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+        height: var(--rule-bar);
+        background-color: var(--color-accent);
+        box-shadow: 0 0 0 var(--rule-hair) var(--color-paper);
+        animation: scan-sweep 1.8s var(--ease-in-out) infinite alternate;
         pointer-events: none;
     }
 }
 
 @keyframes scan-sweep{
-    to{ transform: translateY(0); }
+    from{ transform: translateY(0); }
+    to{ transform: translateY(calc(100cqh - var(--rule-bar))); }
 }
 
 .scan-actions{
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-top: 20px;
+    gap: var(--space-sm) var(--space-lg);
 }
 
 .scan-status{
     min-height: 1.5em;
-    margin-top: 8px;
-    font-size: 0.875rem;
-    color: var(--mui-palette-app-muted);
-    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
 }
 
 .home-how{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 28px;
-    border-top: 1px solid var(--mui-palette-app-line);
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-block: var(--space-xl) var(--section-gap-s);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
 }
 
+@media (min-width: 900px){
+    .home-how{
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        column-gap: var(--space-2xl);
+        padding-block: var(--space-3xl) var(--section-gap);
+    }
+}
+
+.home-how h2{ max-width: 8ch; }
+
+/* the back-of-the-can panel: ink rule over hairline rows -Arun */
 .how-steps{
     list-style: none;
     counter-reset: step;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    border-top: var(--rule-bar) solid var(--color-ink);
+    border-bottom: var(--rule-bar) solid var(--color-ink);
 }
 
 .how-steps li{
     counter-increment: step;
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
+    grid-template-columns: var(--space-2xl) minmax(0, 7rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    color: var(--color-ink-2);
 }
+
+.how-steps li:last-child{ border-bottom: none; }
 
 .how-steps li::before{
     content: counter(step);
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: var(--mui-palette-app-primarySoft);
-    color: var(--mui-palette-app-primary);
-    font-weight: 700;
-    font-size: 0.875rem;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    line-height: 1;
+    color: var(--color-accent-deep);
     font-variant-numeric: tabular-nums;
+}
+
+.how-steps strong{
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: 1.08;
+    color: var(--color-ink);
+}
+
+@media (max-width: 899px){
+    .home-stage{ padding: var(--space-md); }
+    .home-stage::before{ display: none; }
+    .scan-actions .MuiButton-contained{ width: 100%; }
+}
+
+@media (max-width: 40rem){
+    .how-steps li{ grid-template-columns: var(--space-xl) minmax(0, 1fr); row-gap: var(--space-2xs); }
+    .how-steps li span{ grid-column: 2; }
+    .how-steps li::before{ grid-row: span 2; font-size: var(--text-2xl); }
 }

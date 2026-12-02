@@ -38,7 +38,7 @@ function ResultDetailsPage(){
         return (
             <main className="page-shell recipe" aria-busy="true">
                 {back}
-                <Skeleton variant="rectangular" className="recipe__hero" sx={{height: "auto", borderRadius: "20px"}}/>
+                <Skeleton variant="rectangular" className="recipe__hero" sx={{height: "auto"}}/>
                 <Skeleton width="60%" height={48}/>
                 <Skeleton width="30%"/>
             </main>
@@ -50,8 +50,8 @@ function ResultDetailsPage(){
         return (
             <main className="page-shell recipe">
                 {back}
-                <EmptyState icon={<SearchOffRounded fontSize="inherit"/>} title="We couldn't find that recipe"
-                            text="It may have been removed, or the server isn't running."
+                <EmptyState icon={<SearchOffRounded fontSize="inherit"/>} title="We couldn’t find that recipe"
+                            text="It may have been removed, or the server isn’t running."
                             action={<Button component={Link} to="/result">Browse all recipes</Button>}/>
             </main>
         );
@@ -73,7 +73,7 @@ function ResultDetailsPage(){
                 </div>
 
                 <header className="recipe__header">
-                    <Typography variant="display" component="h1" className="recipe__title">{recipe.title}</Typography>
+                    <Typography variant="display" component="h1" className="recipe__title" sx={{fontSize: "var(--text-display-s)"}}>{recipe.title}</Typography>
                     <div className="recipe__meta">
                         {recipe.prep_time_minutes ? <Chip label={`${recipe.prep_time_minutes} min`} variant="outlined"/> : null}
                         {recipe.dietary_tags.map((t) => (

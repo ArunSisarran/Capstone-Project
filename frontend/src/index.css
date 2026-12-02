@@ -1,44 +1,63 @@
+/* Hallmark · shape: app (kept routes), home recomposed as a Stage · genre: editorial · theme: Halftone (deal 1/3, seed phone-app-photograph-fridge-1b7f·07b698da·2026-12-01·r0) · redesign: full
+ * hero: Stage (/) · nav: ink bar, Ultra wordmark left, three links centre, the account right; a ruled bottom bar under 600px · footer: none, the app has no footer · imagery: the example fridge scan, recipe photographs from the API · signature: the example fridge scan printed on a vermilion screen, with how-it-works and each recipe's ingredients set as a can's ruled panel · halftone: cream
+ * axes: light/slab-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a fridge scanner could wear any skin; the finds are set as a can's ingredient panel so the scan result reads as a label */
+/* Hallmark · answered F4 · second ink · the seven category inks are the user's call (kept, re-mixed toward the paper), used only on ingredient chips */
+/* Hallmark · waive 39b · MUI outlined TextField at 56px on /login /signup /changeemail /changepassword · the floating label sits in the fieldset notch MUI sizes for 56px, shrinking it knocks the label off centre */
+/* Hallmark · waive 26b · disabled and active states live in theme.js MuiButton, MuiChip and MuiOutlinedInput overrides · the account header and tabs only use those themed MUI controls */
+/* Hallmark · waive 49b · recipe titles from TheMealDB import in the card h3 link, clamped to two lines by .recipe-card__title · a recipe name is a real phrase the app cannot shorten */
+/* Hallmark · dismissed 54 · the flagged Typography variant h2 renders a real h2 element, so each section has a true heading */
+/* Hallmark · dismissed F6 · .empty-state__icon holds an MUI icon glyph, never a number */
+/* Hallmark · dismissed 28a · recipe cards are a grid of equals fed by the API, the first card is below the fold on phones where the scan flow lands */
+/* Hallmark · dismissed 77 · the home route is the scan tool itself, a hero and one ruled panel is the whole job, the rest of the app is behind Recipes */
+/* Hallmark · reworded "What's in your fridge?" to "What’s in your fridge?" · F1 asks for typographic apostrophes */
+@import url("./tokens.css");
+@import url("./base.css");
+
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 .page-shell{
-    max-width: 1200px;
+    width: 100%;
+    max-width: var(--container);
     margin: 0 auto;
-    padding-inline: clamp(16px, 4vw, 32px);
-    padding-block: clamp(24px, 4vw, 48px) 64px;
+    padding-inline: var(--gutter);
+    padding-block: var(--space-xl) var(--space-2xl);
 }
 
+/* a ruled block: 3px ink rule on top, no box -Arun */
 .panel{
-    background-color: var(--mui-palette-app-surface);
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(18, 49, 58, 0.06), 0 6px 16px rgba(18, 49, 58, 0.08);
-    padding: clamp(16px, 3vw, 24px);
+    border-top: var(--rule-bar) solid var(--color-ink);
+    padding-top: var(--space-md);
+}
+
+.well{
+    border: var(--rule-bar) solid var(--color-ink);
+    background-color: var(--color-paper-2);
 }
 
 .empty-state{
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 48px 24px;
-    text-align: center;
-    background-color: var(--mui-palette-app-surface);
-    border-radius: 16px;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    border: var(--rule-bar) solid var(--color-ink);
+    background-color: var(--color-paper-2);
 }
 
-.empty-state p{ max-width: 42ch; }
-.empty-state .MuiButton-root{ margin-top: 8px; }
+.empty-state p{ max-width: 48ch; }
+.empty-state .MuiButton-root{ margin-top: var(--space-xs); }
 
 .empty-state__icon{
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background-color: var(--mui-palette-app-primarySoft);
-    color: var(--mui-palette-app-primary);
-    font-size: 32px;
+    display: block;
+    color: var(--color-ink);
+    font-size: var(--text-3xl);
+    line-height: 1;
+}
+
+@media (max-width: 40rem){
+    .empty-state{ padding: var(--space-lg); }
 }

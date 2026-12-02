@@ -1,36 +1,47 @@
 .auth-page{
+    min-height: calc(100svh - var(--nav-height));
     display: grid;
-    place-items: start center;
-    padding-inline: clamp(16px, 4vw, 32px);
-    padding-block: clamp(32px, 8vh, 96px) 64px;
+    place-items: center;
+    padding-inline: var(--gutter);
+    padding-block: var(--space-2xl);
 }
 
 .auth-card{
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    padding: clamp(24px, 5vw, 40px);
-    border-radius: 20px;
-    background-color: var(--mui-palette-app-surface);
-    box-shadow: 0 1px 2px rgba(18, 49, 58, 0.06), 0 12px 32px rgba(18, 49, 58, 0.10);
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+    border: var(--rule-bar) solid var(--color-ink);
+    background-color: var(--color-paper-2);
 }
 
-.auth-card__head{ display: flex; flex-direction: column; gap: 8px; }
+.auth-card__head{ display: flex; flex-direction: column; gap: var(--space-sm); }
 
-.auth-form{ display: flex; flex-direction: column; gap: 18px; }
-.auth-form .MuiButton-root{ margin-top: 4px; }
+.auth-form{ display: flex; flex-direction: column; gap: var(--space-md); }
+.auth-form .MuiOutlinedInput-root{ background-color: var(--color-paper); }
+.auth-form .MuiButton-root{ margin-top: var(--space-xs); }
 
 .auth-card__alt{
-    text-align: center;
-    color: var(--mui-palette-app-muted);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) solid var(--color-ink);
+    color: var(--color-ink-2);
 }
 
 .auth-card__alt a{
-    color: var(--mui-palette-app-primary);
-    font-weight: 600;
-    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: var(--rule-bar);
+    text-underline-offset: 0.3em;
 }
 
-.auth-card__alt a:hover{ text-decoration: underline; }
+.auth-card__alt a:hover{ color: var(--color-accent-deep); }
+.auth-card__alt a:active{ color: var(--color-ink-2); }
+
+@media (max-width: 40rem){
+    .auth-page{ padding-block: var(--space-lg); }
+    .auth-card{ padding: var(--space-lg); }
+}

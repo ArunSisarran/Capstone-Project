@@ -20,13 +20,13 @@ const EXAMPLE_TAGS = [
     {name: "Yogurt", category: "Dairy", x: 19, y: 79},
 ];
 
-const NOT_A_PHOTO = "That file isn't a photo we can read. Try a JPEG or PNG.";
-const HEIC_PHOTO = "This browser can't open iPhone HEIC photos. Open this page in Safari, or on your iPhone set Settings › Camera › Formats to Most Compatible.";
-const SCANNER_DOWN = "The scanner isn't available right now. Try again in a minute.";
+const NOT_A_PHOTO = "That file isn’t a photo we can read. Try a JPEG or PNG.";
+const HEIC_PHOTO = "This browser can’t open iPhone HEIC photos. Open this page in Safari, or on your iPhone set Settings › Camera › Formats to Most Compatible.";
+const SCANNER_DOWN = "The scanner isn’t available right now. Try again in a minute.";
 const SCAN_ERRORS = {
     400: NOT_A_PHOTO,
     413: "That photo is too large. Try a smaller one.",
-    429: "You've scanned a lot in the last minute. Wait a moment, then try again.",
+    429: "You’ve scanned a lot in the last minute. Wait a moment, then try again.",
 };
 // backend waits up to 30 s for the detector -Arun
 const SCAN_TIMEOUT_MS = 35000;
@@ -50,7 +50,7 @@ function HomePage(){
     const pickFile = async (picked, extraCount = 0) =>{
         if (!picked) return;
         setError("");
-        setNotice(extraCount > 0 ? "We'll use the first photo. Scan one photo at a time." : "");
+        setNotice(extraCount > 0 ? "We’ll use the first photo. Scan one photo at a time." : "");
         if (!picked.type.startsWith("image/") && !/\.hei[cf]$/i.test(picked.name)){
             setError(NOT_A_PHOTO);
             return;
@@ -119,75 +119,79 @@ function HomePage(){
     return(
         <main className="home">
 
-            <section className="home-head">
-                <Typography variant="display" component="h1">What's in your fridge?</Typography>
-                <Typography className="home-lead">
-                    Snap a photo of your fridge or pantry. We'll spot the ingredients and find recipes you can make with them.
-                </Typography>
-            </section>
+            <section className="home-hero" aria-label="Scan a photo">
+                <div className="home-head">
+                    <Typography variant="display" component="h1">What’s in your fridge?</Typography>
+                    <Typography className="lead home-lead">
+                        Snap a photo of your fridge or pantry. We’ll spot the ingredients and find recipes you can make with them.
+                    </Typography>
+                </div>
 
-            <section className="home-scan" aria-label="Scan a photo">
                 {/* reset so the same photo can be picked again -Arun */}
                 <input ref={inputRef} type="file" accept="image/*,.heic,.heif" hidden
                        onChange={(e) => {pickFile(e.target.files[0]); e.target.value = "";}}/>
 
-                {/* keyboard users use the button below -Arun */}
-                <div className={`scan-frame${preview ? "" : " is-example"}${dragging ? " is-dragging" : ""}${loading ? " is-scanning" : ""}`}
-                     onClick={openPicker}
-                     onDragOver={(e) => {e.preventDefault(); setDragging(true);}}
-                     onDragLeave={() => setDragging(false)}
-                     onDrop={handleDrop}>
-                    {preview ? (
-                        <img src={preview} alt="Your photo" className="scan-frame__photo"/>
-                    ) : (
-                        <>
-                            <img src={sampleFridge} className="scan-frame__photo scan-frame__photo--example"
-                                 alt="Example scan: a fridge with an apple, tomatoes, parsley and yogurt, each marked with a tag."/>
-                            {EXAMPLE_TAGS.map((t) => (
-                                <span key={t.name} className="scan-frame__pin" style={{left: `${t.x}%`, top: `${t.y}%`}} aria-hidden="true">
-                                    <IngredientTag name={t.name} count={t.count} category={t.category}/>
-                                </span>
-                            ))}
-                            <span className="scan-frame__drop" aria-hidden="true">{dragging ? "Drop to use this photo" : "Drop or click to use your photo"}</span>
-                        </>
-                    )}
-                    <span className="scan-frame__label">{frameLabel}</span>
+                <div className="home-stage">
+                    {/* keyboard users use the button below -Arun */}
+                    <div className={`scan-frame${preview ? "" : " is-example"}${dragging ? " is-dragging" : ""}${loading ? " is-scanning" : ""}`}
+                         onClick={openPicker}
+                         onDragOver={(e) => {e.preventDefault(); setDragging(true);}}
+                         onDragLeave={() => setDragging(false)}
+                         onDrop={handleDrop}>
+                        {preview ? (
+                            <img src={preview} alt="Your photo" className="scan-frame__photo"/>
+                        ) : (
+                            <>
+                                <img src={sampleFridge} className="scan-frame__photo scan-frame__photo--example" fetchPriority="high"
+                                     alt="Example scan: a fridge with an apple, tomatoes, parsley and yogurt, each marked with a tag."/>
+                                {EXAMPLE_TAGS.map((t) => (
+                                    <span key={t.name} className="scan-frame__pin" style={{left: `${t.x}%`, top: `${t.y}%`}} aria-hidden="true">
+                                        <IngredientTag name={t.name} count={t.count} category={t.category}/>
+                                    </span>
+                                ))}
+                                <span className="scan-frame__drop" aria-hidden="true">{dragging ? "Drop to use this photo" : "Drop or click to use your photo"}</span>
+                            </>
+                        )}
+                        <span className="scan-frame__label">{frameLabel}</span>
+                    </div>
                 </div>
 
-                <div className="scan-actions">
-                    {file ? (
-                        <>
-                            <Button size="large" fullWidth onClick={handleResult} disabled={loading}
-                                    endIcon={loading ? <CircularProgress size={18} color="inherit"/> : <ArrowForwardRounded/>}>
-                                {loading ? "Looking for ingredients" : "Find recipes"}
+                <div className="home-actions">
+                    <div className="scan-actions">
+                        {file ? (
+                            <>
+                                <Button size="large" onClick={handleResult} disabled={loading}
+                                        endIcon={loading ? <CircularProgress size={18} color="inherit"/> : <ArrowForwardRounded/>}>
+                                    {loading ? "Looking for ingredients" : "Find recipes"}
+                                </Button>
+                                {loading ? (
+                                    <Button variant="text" onClick={() => scanRef.current?.abort()}>Cancel</Button>
+                                ) : (
+                                    <Button variant="text" onClick={openPicker} disabled={preparing}>Choose another photo</Button>
+                                )}
+                            </>
+                        ) : (
+                            <Button size="large" onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
+                                Take or upload a photo
                             </Button>
-                            {loading ? (
-                                <Button variant="text" onClick={() => scanRef.current?.abort()}>Cancel</Button>
-                            ) : (
-                                <Button variant="text" onClick={openPicker} disabled={preparing}>Choose another photo</Button>
-                            )}
-                        </>
-                    ) : (
-                        <Button size="large" fullWidth onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
-                            Take or upload a photo
-                        </Button>
-                    )}
-                </div>
+                        )}
+                    </div>
 
-                <p className="scan-status" aria-live="polite">
-                    {loading ? "Looking for ingredients. This usually takes under 10 seconds."
-                        : preparing ? "Opening your photo." : ""}
-                </p>
-                {notice && <Alert severity="info">{notice}</Alert>}
-                {error && <Alert severity="error">{error}</Alert>}
+                    <p className="scan-status" aria-live="polite">
+                        {loading ? "Looking for ingredients. This usually takes under 10 seconds."
+                            : preparing ? "Opening your photo." : ""}
+                    </p>
+                    {notice && <Alert severity="info">{notice}</Alert>}
+                    {error && <Alert severity="error">{error}</Alert>}
+                </div>
             </section>
 
             <section className="home-how" aria-labelledby="how-title">
-                <Typography variant="h2" id="how-title">How it works</Typography>
+                <h2 id="how-title">How it works</h2>
                 <ol className="how-steps">
-                    <li><span><strong>Snap</strong> your fridge with the door open and the light on.</span></li>
-                    <li><span><strong>See</strong> the ingredients we found.</span></li>
-                    <li><span><strong>Pick</strong> a recipe. The best matches come first.</span></li>
+                    <li><strong>Snap</strong><span>your fridge with the door open and the light on.</span></li>
+                    <li><strong>See</strong><span>the ingredients we found.</span></li>
+                    <li><strong>Pick</strong><span>a recipe. The best matches come first.</span></li>
                 </ol>
             </section>
 

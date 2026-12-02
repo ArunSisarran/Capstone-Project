@@ -84,12 +84,13 @@ def ask_vlm(img, names, model, key):
     img.thumbnail((VLM_MAX_SIDE, VLM_MAX_SIDE))
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=90)
+    # names go in the prompt, not a schema enum: gemini rejects a 173-value enum as too much branching; merge() drops off-list names -Arun
     schema = {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {
         "type": "object", "required": ["name", "count"],
-        "properties": {"name": {"type": "string", "enum": names}, "count": {"type": "integer", "minimum": 1}}}}}}
+        "properties": {"name": {"type": "string"}, "count": {"type": "integer", "minimum": 1}}}}}}
     body = {"contents": [{"parts": [
                 {"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
-                {"text": VLM_PROMPT}]}],
+                {"text": f"{VLM_PROMPT}\nAllowed names: {', '.join(names)}"}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
                                  "thinkingConfig": {"thinkingLevel": VLM_THINKING}}}
     req = urllib.request.Request(VLM_URL.format(model), json.dumps(body).encode(),

@@ -34,7 +34,6 @@ function Navbar(){
         <>
         <header className="topbar">
             <Link to="/" className="brand" aria-label="Recipe Recommender home">
-                <span className="brand__mark" aria-hidden="true"><PhotoCameraRounded fontSize="inherit"/></span>
                 <span className="brand__name">Recipe Recommender</span>
             </Link>
 
