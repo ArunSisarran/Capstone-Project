@@ -40,7 +40,11 @@ function RecipeCard({recipe, favorites, setFavorites, savedforlater, setSavedFor
                 <Typography variant="h3" component="h3" className="recipe-card__title">
                     <Link to={`/result/${recipe.id}`} onClick={() => recordView(recipe)}>{recipe.title}</Link>
                 </Typography>
-                {meta.length > 0 && <Typography variant="meta" component="p">{meta.join(" · ")}</Typography>}
+                {meta.length > 0 && (
+                    <Typography variant="meta" component="p" className="recipe-card__meta">
+                        {meta.map((m) => <span key={m}>{m}</span>)}
+                    </Typography>
+                )}
                 {isMatch && (missing.length === 0 ? (
                     <p className="recipe-card__status is-have">You have everything</p>
                 ) : (

@@ -6,7 +6,7 @@ import {useAuth} from '../context/AuthContext'
 const ProtectedRoute = () => {
     const {user, isLoggedIn, loading} = useAuth();
 
-    if (loading) return <p>Loading...</p>;
+    if (loading) return <p>Loading…</p>;
 
     return isLoggedIn? <Outlet /> : <Navigate to = "/login" />;
 };

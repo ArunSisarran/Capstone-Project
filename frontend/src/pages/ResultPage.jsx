@@ -36,7 +36,7 @@ function Filters({dietaryTags, diets, setDiets, allergens, setAllergens}){
         <Chip key={label} label={label} clickable onClick={onClick}
               variant={on ? "filled" : "outlined"} color={on ? "primary" : "default"}
               icon={on ? <CheckRounded/> : undefined} aria-pressed={on}
-              sx={on ? {bgcolor: "app.primarySoft", color: "app.primary", "&:hover": {bgcolor: "app.primarySoft"}} : undefined}/>
+              sx={on ? {bgcolor: "app.ink", color: "app.bg", "&:hover": {bgcolor: "app.ink"}, "& .MuiChip-icon": {color: "inherit"}} : undefined}/>
     );
     return (
         <div className="filters">
@@ -118,9 +118,9 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
             </div>
         );
     }else if (failed){
-        body = <Alert severity="error">We couldn't load recipes. Check that the server is running, then refresh.</Alert>;
+        body = <Alert severity="error">We couldn’t load recipes. Check that the server is running, then refresh.</Alert>;
     }else if (scanItems && scanItems.length === 0){
-        body = <EmptyState icon={<NoFoodRounded fontSize="inherit"/>} title="We couldn't spot any food"
+        body = <EmptyState icon={<NoFoodRounded fontSize="inherit"/>} title="We couldn’t spot any food"
                            text="Try a closer, brighter photo with the fridge door wide open."
                            action={<Button component={Link} to="/">Scan again</Button>}/>;
     }else if (recipes.length === 0){

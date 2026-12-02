@@ -43,7 +43,7 @@ function SavedRecipes({kind, list, setList, favorites, setFavorites, savedforlat
             </div>
         );
     }else if (state === "failed"){
-        body = <Alert severity="error">We couldn't load your recipes. Check that you're logged in and the server is running.</Alert>;
+        body = <Alert severity="error">We couldn’t load your recipes. Check that you’re logged in and the server is running.</Alert>;
     }else if (list.length === 0){
         body = <EmptyState {...COPY[kind]} action={<Button component={Link} to="/result">Browse recipes</Button>}/>;
     }else{
