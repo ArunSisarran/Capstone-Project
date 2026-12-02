@@ -61,3 +61,11 @@
 
 .results__add{ align-self: flex-start; }
 .add-ingredient{ width: 100%; max-width: 420px; }
+
+.results__more{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-top: var(--space-xl);
+}

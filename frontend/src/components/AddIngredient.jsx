@@ -1,22 +1,12 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
-import {base_url} from '../api/api.js';
 
 const titleCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// picks from the backend's ingredient list so every add has an id to match on -Arun
-function AddIngredient({have, onAdd, autoFocus = false}){
-    const [options, setOptions] = useState([]);
-    const [failed, setFailed] = useState(false);
+// options are the backend's ingredient list, so every add has an id to match on -Arun
+function AddIngredient({have, onAdd, options, failed, autoFocus = false}){
     const [input, setInput] = useState("");
-
-    useEffect(() => {
-        fetch(`${base_url}/ingredients`)
-            .then((res) => res.ok ? res.json() : Promise.reject(res.status))
-            .then(setOptions)
-            .catch(() => setFailed(true));
-    }, []);
 
     // scans can name a variant ("Sliced Cheese") of an id we already have -Arun
     const takenIds = new Set(have.map((item) => item.ingredient_id));

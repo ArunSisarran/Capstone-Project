@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {Link, useLocation, useNavigate} from 'react-router-dom'
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
@@ -6,6 +6,7 @@ import Chip from '@mui/material/Chip';
 import Alert from '@mui/material/Alert';
 import Drawer from '@mui/material/Drawer';
 import Skeleton from '@mui/material/Skeleton';
+import CircularProgress from '@mui/material/CircularProgress';
 import CheckRounded from '@mui/icons-material/CheckRounded';
 import AddRounded from '@mui/icons-material/AddRounded';
 import TuneRounded from '@mui/icons-material/TuneRounded';
@@ -29,6 +30,8 @@ const ALLERGENS = [
     {label: "Shellfish", names: ["shrimp"]},
     {label: "Fish", names: ["fish"]},
 ];
+
+const PAGE = 24;
 
 const titleCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const toggle = (list, value) => list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -71,16 +74,26 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
     const [adding, setAdding] = useState(false);
     // kept in route state so a refresh or back keeps the edits -Arun
     const setItems = (items) => navigate(location.pathname, {replace: true, state: {...scan, items, edited: true}});
-    const [loaded, setLoaded] = useState({url: null, failed: false});
+    const [loaded, setLoaded] = useState({url: null, failed: false, more: false});
+    const [loadingMore, setLoadingMore] = useState(null);
+    const [moreFailed, setMoreFailed] = useState(false);
+    const [catalog, setCatalog] = useState({items: [], failed: false});
     const [dietaryTags, setDietaryTags] = useState([]);
     const [diets, setDiets] = useState([]);
     const [allergens, setAllergens] = useState([]);
     const [showFilters, setShowFilters] = useState(false);
 
-    // null when the scan found nothing matchable -Arun
+    useEffect(() => {
+        fetch(`${base_url}/ingredients`)
+            .then((res) => res.ok ? res.json() : Promise.reject(res.status))
+            .then((items) => setCatalog({items, failed: false}))
+            .catch(() => setCatalog({items: [], failed: true}));
+    }, []);
+
     const ids = [...new Set((scanItems || []).map((item) => item.ingredient_id).filter(Boolean))].sort((a, b) => a - b);
-    const url = !scanItems ? `${base_url}/recipes?skip=0&limit=60`
-        : ids.length ? `${base_url}/recipes/match?` + ids.map((id) => `ingredient_ids=${id}`).join("&")
+    // null when the scan found nothing matchable -Arun
+    const url = !scanItems ? `${base_url}/recipes?limit=${PAGE}`
+        : ids.length ? `${base_url}/recipes/match?` + [...ids.map((id) => `ingredient_ids=${id}`), `limit=${PAGE}`].join("&")
         : null;
 
     useEffect(() => {
@@ -88,12 +101,32 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
         let live = true;
         fetch(url)
             .then((res) => res.ok ? res.json() : Promise.reject(res.status))
-            .then((json) => { if (live){ setResult(json); setLoaded({url, failed: false}); } })
-            .catch(() => { if (live){ setResult([]); setLoaded({url, failed: true}); } });
+            .then((json) => { if (live){ setResult(json); setLoaded({url, failed: false, more: json.length === PAGE}); } })
+            .catch(() => { if (live){ setResult([]); setLoaded({url, failed: true, more: false}); } });
         return () => { live = false; };
     }, [url, setResult]);
 
+    // a "show more" answer for an old list is dropped -Arun
+    const currentUrl = useRef(url);
+    useEffect(() => { currentUrl.current = url; }, [url]);
+    const showMore = () => {
+        const from = url;
+        setLoadingMore(from);
+        setMoreFailed(false);
+        fetch(`${from}&skip=${result.length}`)
+            .then((res) => res.ok ? res.json() : Promise.reject(res.status))
+            .then((json) => {
+                if (currentUrl.current !== from) return;
+                setResult((old) => [...old, ...json.filter((r) => !old.some((o) => o.id === r.id))]);
+                setLoaded((l) => ({...l, more: json.length === PAGE}));
+            })
+            .catch(() => { if (currentUrl.current === from) setMoreFailed(true); })
+            .finally(() => setLoadingMore(null));
+    };
+
     const loading = url !== null && loaded.url !== url;
+    const more = !loading && loaded.more;
+    const moreBusy = loadingMore !== null && loadingMore === url;
     const failed = !loading && url !== null && loaded.failed;
     const recipes = url && !loading ? result : [];
 
@@ -158,7 +191,7 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
             <header className="results__head">
                 <Typography variant="h1">{scanItems ? "Recipes for you" : "All recipes"}</Typography>
                 <Typography variant="meta" component="p" aria-live="polite">
-                    {loading ? "Finding recipes…" : `${shown.length} ${shown.length === 1 ? "recipe" : "recipes"}${scanItems ? ", best match first" : ""}`}
+                    {loading ? "Finding recipes…" : `${shown.length} ${shown.length === 1 ? "recipe" : "recipes"}${more ? " so far" : ""}${scanItems ? ", best match first" : ""}`}
                 </Typography>
             </header>
 
@@ -177,7 +210,8 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
                         </div>
                     )}
                     {scan.manual || adding ? (
-                        <AddIngredient have={scanItems} onAdd={(item) => setItems([...scanItems, item])} autoFocus={adding || scanItems.length === 0}/>
+                        <AddIngredient have={scanItems} options={catalog.items} failed={catalog.failed}
+                                       onAdd={(item) => setItems([...scanItems, item])} autoFocus={adding || scanItems.length === 0}/>
                     ) : (
                         <Button variant="outlined" className="results__add" startIcon={<AddRounded/>} onClick={() => setAdding(true)}>
                             Did we miss something?
@@ -199,6 +233,15 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
                         Filters{filterCount > 0 ? ` (${filterCount})` : ""}
                     </Button>
                     {body}
+                    {more && shown.length > 0 && (
+                        <div className="results__more">
+                            <Button variant="outlined" size="large" onClick={showMore} disabled={moreBusy}
+                                    endIcon={moreBusy ? <CircularProgress size={18} color="inherit"/> : null}>
+                                {moreBusy ? "Loading more recipes" : "Show more recipes"}
+                            </Button>
+                            {moreFailed && <Typography variant="meta" component="p" role="alert">We couldn’t load more recipes. Try again.</Typography>}
+                        </div>
+                    )}
                 </section>
             </div>
 
