@@ -96,12 +96,6 @@
 
 .scan-frame__photo--example{ object-position: 50% 50%; }
 
-.scan-frame__pin{
-    position: absolute;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-}
 
 .scan-frame__label{
     position: absolute;
