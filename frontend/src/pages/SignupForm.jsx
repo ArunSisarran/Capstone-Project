@@ -17,7 +17,8 @@ function Signup(){
     const {login} = useAuth();
     const navigate = useNavigate();
     const [error, setError] = useState("");
-
+    const [success,setSuccess] = useState("");
+    
     const field = (name, rules) => {
         const {ref, ...rest} = register(name, rules);
         return {...rest, inputRef: ref, error: Boolean(errors[name]), helperText: errors[name]?.message};
@@ -36,7 +37,14 @@ function Signup(){
             }
             const {token, user} = await logInWith(email, password);
             login(user, token);
-            navigate("/");
+
+            setSuccess("Sign Up Successfully!");
+            
+            //after sign up sucessfully, it will display success message, after 2 seconds and then redirect to home page - Irene
+            setTimeout(()=>{
+                navigate("/");
+            }, 1500)
+
         }catch(err){
             setError(err instanceof TypeError ? SERVER_DOWN : err.message);
         }
@@ -64,6 +72,7 @@ function Signup(){
                         })}
                         helperText={errors.password?.message || "At least 12 characters"}/>
                     {error && <Alert severity="error" role="alert">{error}</Alert>}
+                    {success && <Alert severity="success" role="alert">{success}</Alert>} 
                     <Button type="submit" size="large" fullWidth disabled={isSubmitting}
                             endIcon={isSubmitting ? <CircularProgress size={18} color="inherit"/> : null}>
                         Create account
