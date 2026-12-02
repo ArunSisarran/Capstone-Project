@@ -32,13 +32,10 @@ export const AuthProvider = ({children}) => {
     useEffect(() => {
 
         const checkAuth = async () =>{
-           
-                 console.log("1. useEffect started");
 
 
            const savedToken = localStorage.getItem("token");
 
-               console.log("2. Saved token exists:", !!savedToken);
 
             if(!savedToken){
                 setUser(null);
@@ -50,7 +47,6 @@ export const AuthProvider = ({children}) => {
            }
 
         try{
-            console.log("3. Before fetch");
 
             const response = await fetch (
                 `${base_url}/users/me`,
@@ -61,13 +57,9 @@ export const AuthProvider = ({children}) => {
                     Authorization: `Bearer ${savedToken}`
                 },
             });
-               console.log("4. Fetch completed");
-
-                console.log("5. Status:", response.status);
 
 
             const data = await response.json();
-             console.log("6. User Data:", data);
 
 
             if(!response.ok){

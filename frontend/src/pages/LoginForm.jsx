@@ -57,6 +57,7 @@ function Login(){
                 </form>
 
                 <p className="auth-card__alt">New here? <Link to="/signup">Create an account</Link></p>
+                <p className="auth-card__alt"><Link to ="/forget-password">Forget Password</Link></p>
             </div>
         </main>
     );

@@ -11,6 +11,7 @@ export function parseRecipe(text = ""){
         .filter(Boolean);
     const steps = body.split("\n")
         .map((line) => line.trim())
-        .filter((line) => line && !STEP_MARKER.test(line));
+        .filter((line) => line && !STEP_MARKER.test(line))
+        .slice(0,-1); // remove the database source from instructions step -Irene
     return {ingredients, steps};
 }

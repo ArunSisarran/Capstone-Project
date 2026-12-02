@@ -20,10 +20,19 @@ function ChangePassword(){
         return {...rest, inputRef: ref, error: Boolean(errors[name]), helperText: errors[name]?.message};
     };
 
+
     // backend replies 204 with no body -Arun
     const onSubmit = async ({current_password, new_password}) => {
         setError("");
         setSuccess(false);
+
+        //Fixed: check if the current password is different with current password - Irene
+        if(current_password === new_password)
+        {
+            setError("New Password must be different with current password");
+            return; // stop api calling
+        }
+
         try{
             const response = await fetch(`${base_url}/users/me/password`, {
                 method: "PUT",
@@ -57,8 +66,10 @@ function ChangePassword(){
                             minLength: {value: 12, message: "Use at least 12 characters"},
                         })}
                         helperText={errors.new_password?.message || "At least 12 characters"}/>
+                   
                     {error && <Alert severity="error" role="alert">{error}</Alert>}
                     {success && <Alert severity="success">Your password has been updated.</Alert>}
+
                     <Button type="submit" size="large" fullWidth disabled={isSubmitting}
                             endIcon={isSubmitting ? <CircularProgress size={18} color="inherit"/> : null}>
                         Update password
