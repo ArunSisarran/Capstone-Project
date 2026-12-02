@@ -58,3 +58,6 @@
 
 .recipe-skeleton{ display: flex; flex-direction: column; gap: var(--space-sm); }
 .recipe-skeleton__text{ border-top: var(--rule-bar) solid var(--color-paper-3); padding-top: var(--space-sm); }
+
+.results__add{ align-self: flex-start; }
+.add-ingredient{ width: 100%; max-width: 420px; }

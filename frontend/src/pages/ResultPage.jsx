@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {Link, useLocation} from 'react-router-dom'
+import {Link, useLocation, useNavigate} from 'react-router-dom'
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -7,6 +7,7 @@ import Alert from '@mui/material/Alert';
 import Drawer from '@mui/material/Drawer';
 import Skeleton from '@mui/material/Skeleton';
 import CheckRounded from '@mui/icons-material/CheckRounded';
+import AddRounded from '@mui/icons-material/AddRounded';
 import TuneRounded from '@mui/icons-material/TuneRounded';
 import NoFoodRounded from '@mui/icons-material/NoFoodRounded';
 import SearchOffRounded from '@mui/icons-material/SearchOffRounded';
@@ -14,6 +15,7 @@ import FilterAltOffRounded from '@mui/icons-material/FilterAltOffRounded';
 import {base_url} from '../api/api.js'
 import RecipeCard from '../components/RecipeCard'
 import IngredientTag from '../components/IngredientTag'
+import AddIngredient from '../components/AddIngredient'
 import EmptyState from '../components/EmptyState'
 import '../css/ResultPage.css'
 
@@ -61,9 +63,14 @@ function Filters({dietaryTags, diets, setDiets, allergens, setAllergens}){
 }
 
 function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, result, setResult}) {
-    // undefined when browsing -Arun
-    const scan = useLocation().state;
+    // undefined when browsing; manual: true when typed in instead of scanned -Arun
+    const location = useLocation();
+    const navigate = useNavigate();
+    const scan = location.state;
     const scanItems = scan?.items;
+    const [adding, setAdding] = useState(false);
+    // kept in route state so a refresh or back keeps the edits -Arun
+    const setItems = (items) => navigate(location.pathname, {replace: true, state: {...scan, items, edited: true}});
     const [loaded, setLoaded] = useState({url: null, failed: false});
     const [dietaryTags, setDietaryTags] = useState([]);
     const [diets, setDiets] = useState([]);
@@ -120,9 +127,12 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
     }else if (failed){
         body = <Alert severity="error">We couldn’t load recipes. Check that the server is running, then refresh.</Alert>;
     }else if (scanItems && scanItems.length === 0){
-        body = <EmptyState icon={<NoFoodRounded fontSize="inherit"/>} title="We couldn’t spot any food"
-                           text="Try a closer, brighter photo with the fridge door wide open."
-                           action={<Button component={Link} to="/">Scan again</Button>}/>;
+        body = scan.manual || scan.edited
+            ? <EmptyState icon={<NoFoodRounded fontSize="inherit"/>} title="Add your first ingredient"
+                          text="Recipes show up here as you add what you have."/>
+            : <EmptyState icon={<NoFoodRounded fontSize="inherit"/>} title="We couldn’t spot any food"
+                          text="Add what you have above, or try a closer, brighter photo with the fridge door wide open."
+                          action={<Button component={Link} to="/">Scan again</Button>}/>;
     }else if (recipes.length === 0){
         body = <EmptyState icon={<SearchOffRounded fontSize="inherit"/>} title="No recipes use these yet"
                            text="None of our recipes match what we found. Browse everything instead."
@@ -152,17 +162,27 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
                 </Typography>
             </header>
 
-            {scanItems && scanItems.length > 0 && (
+            {scanItems && (
                 <section className="panel results__ingredients" aria-labelledby="ingredients-title">
                     <div className="results__ingredients-head">
                         <Typography variant="h2" id="ingredients-title">Your ingredients</Typography>
-                        <Button variant="text" component={Link} to="/">Scan again</Button>
+                        <Button variant="text" component={Link} to="/">{scan.manual ? "Scan a photo" : "Scan again"}</Button>
                     </div>
-                    <div className="results__chips">
-                        {scanItems.map((item) => (
-                            <IngredientTag key={item.name} name={item.name} count={item.count} matched={Boolean(item.ingredient_id)}/>
-                        ))}
-                    </div>
+                    {scanItems.length > 0 && (
+                        <div className="results__chips">
+                            {scanItems.map((item) => (
+                                <IngredientTag key={item.name} name={item.name} count={item.count} matched={Boolean(item.ingredient_id)}
+                                               onRemove={() => setItems(scanItems.filter((i) => i !== item))}/>
+                            ))}
+                        </div>
+                    )}
+                    {scan.manual || adding ? (
+                        <AddIngredient have={scanItems} onAdd={(item) => setItems([...scanItems, item])} autoFocus={adding || scanItems.length === 0}/>
+                    ) : (
+                        <Button variant="outlined" className="results__add" startIcon={<AddRounded/>} onClick={() => setAdding(true)}>
+                            Did we miss something?
+                        </Button>
+                    )}
                     {scan.vlm === "unavailable" && (
                         <Alert severity="warning">Our detailed scanner was busy, so some items may be missing. Try scanning again in a minute.</Alert>
                     )}

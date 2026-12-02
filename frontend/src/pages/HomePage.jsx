@@ -171,9 +171,14 @@ function HomePage(){
                                 )}
                             </>
                         ) : (
-                            <Button size="large" onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
-                                Take or upload a photo
-                            </Button>
+                            <>
+                                <Button size="large" onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
+                                    Take or upload a photo
+                                </Button>
+                                <Button variant="text" onClick={() => navigate("/result", {state: {items: [], manual: true}})}>
+                                    Type ingredients instead
+                                </Button>
+                            </>
                         )}
                     </div>
 
