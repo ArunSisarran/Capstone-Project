@@ -21,6 +21,29 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* 44px hit area around a small glyph, pulled in so the pill stays 36px -Arun */
+.ingredient-tag__remove{
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-inline: calc(-1 * var(--space-2xs)) calc(-1 * var(--space-xs));
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--text-md);
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.ingredient-tag__remove::after{ content: ""; position: absolute; inset: -10px; }
+.ingredient-tag__remove:hover{ background-color: color-mix(in oklab, var(--tag) 18%, var(--color-paper)); }
+.ingredient-tag__remove:active{ background-color: color-mix(in oklab, var(--tag) 28%, var(--color-paper)); }
+.ingredient-tag__remove:focus-visible{ outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
 .ingredient-tag.cat-produce{ --tag: var(--cat-produce); }
 .ingredient-tag.cat-dairy{ --tag: var(--cat-dairy); }
 .ingredient-tag.cat-protein{ --tag: var(--cat-protein); }

@@ -162,8 +162,8 @@ const theme = createTheme({
           borderRadius: v('radius-input'), backgroundColor: v('color-paper'), minHeight: 52,
           '& .MuiOutlinedInput-notchedOutline': { borderColor: v('color-ink'), borderWidth: 1 },
           '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: v('color-ink') },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: v('color-ink'), borderWidth: 1 },
-          '&.Mui-focused': { outline: `2px solid ${v('color-focus')}`, outlineOffset: 2 },
+          // focus thickens the border: an outline would cut through the floating label -Arun
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: v('color-focus'), borderWidth: 2 },
           '&.Mui-error .MuiOutlinedInput-notchedOutline': { borderColor: v('color-error') },
           '&.Mui-disabled': { opacity: 0.55, cursor: 'not-allowed' },
         },

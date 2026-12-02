@@ -6,19 +6,10 @@ import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
 import PhotoCameraRounded from '@mui/icons-material/PhotoCameraRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
-import IngredientTag from '../components/IngredientTag';
 import '../css/HomePage.css'
 import {base_url} from '../api/api.js'
 import {prepareImage, UnreadablePhotoError} from '../utils/prepareImage.js'
 import sampleFridge from '../assets/sample-fridge.jpg'
-
-// x/y are % of the frame -Arun
-const EXAMPLE_TAGS = [
-    {name: "Parsley", category: "Produce", x: 80, y: 12},
-    {name: "Apple", category: "Produce", x: 16, y: 50},
-    {name: "Tomato", count: 2, category: "Produce", x: 52, y: 52},
-    {name: "Yogurt", category: "Dairy", x: 19, y: 79},
-];
 
 const NOT_A_PHOTO = "That file isn’t a photo we can read. Try a JPEG or PNG.";
 const HEIC_PHOTO = "This browser can’t open iPhone HEIC photos. Open this page in Safari, or on your iPhone set Settings › Camera › Formats to Most Compatible.";
@@ -114,7 +105,7 @@ function HomePage(){
         }
     };
 
-    const frameLabel = loading ? "Scanning…" : preparing ? "Opening…" : file ? "Ready" : "Example scan";
+    const frameLabel = loading ? "Scanning…" : preparing ? "Opening…" : file ? "Ready" : null;
 
     return(
         <main className="home">
@@ -143,16 +134,11 @@ function HomePage(){
                         ) : (
                             <>
                                 <img src={sampleFridge} className="scan-frame__photo scan-frame__photo--example" fetchPriority="high"
-                                     alt="Example scan: a fridge with an apple, tomatoes, parsley and yogurt, each marked with a tag."/>
-                                {EXAMPLE_TAGS.map((t) => (
-                                    <span key={t.name} className="scan-frame__pin" style={{left: `${t.x}%`, top: `${t.y}%`}} aria-hidden="true">
-                                        <IngredientTag name={t.name} count={t.count} category={t.category}/>
-                                    </span>
-                                ))}
+                                     alt="An open fridge with shelves of juices, avocados, carrots, cauliflower, greens and fruit."/>
                                 <span className="scan-frame__drop" aria-hidden="true">{dragging ? "Drop to use this photo" : "Drop or click to use your photo"}</span>
                             </>
                         )}
-                        <span className="scan-frame__label">{frameLabel}</span>
+                        {frameLabel && <span className="scan-frame__label">{frameLabel}</span>}
                     </div>
                 </div>
 
@@ -171,9 +157,14 @@ function HomePage(){
                                 )}
                             </>
                         ) : (
-                            <Button size="large" onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
-                                Take or upload a photo
-                            </Button>
+                            <>
+                                <Button size="large" onClick={openPicker} disabled={preparing} startIcon={<PhotoCameraRounded/>}>
+                                    Take or upload a photo
+                                </Button>
+                                <Button variant="text" onClick={() => navigate("/result", {state: {items: [], manual: true}})}>
+                                    Type ingredients instead
+                                </Button>
+                            </>
                         )}
                     </div>
 
