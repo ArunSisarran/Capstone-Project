@@ -169,7 +169,7 @@ function HomePage(){
                     </div>
 
                     <p className="scan-status" aria-live="polite">
-                        {loading ? "Looking for ingredients. This usually takes under 10 seconds."
+                        {loading ? "Looking for ingredients. This usually takes about 15 seconds."
                             : preparing ? "Opening your photo." : ""}
                     </p>
                     {notice && <Alert severity="info">{notice}</Alert>}

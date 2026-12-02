@@ -12,6 +12,8 @@ import FavoritePage from './components/FavoritePage'
 import SavedForLaterPage from './components/SavedForLaterPage' 
 import ChangePassword from './pages/ChangePasswordPage'
 import ChangeEmail from './pages/ChangeEmailPage'
+import ForgotPassword from './pages/ForgotPasswordPage'
+import ResetPassword from './pages/ResetPasswordPage'
 
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -52,6 +54,10 @@ function App() {
           <Route path="/login" element = {<Login />} />
 
           <Route path="/signup" element = {<Signup />} />
+
+          <Route path="/forgot-password" element={<ForgotPassword/>} />
+
+          <Route path="/reset-password" element={<ResetPassword/>} />
 
           <Route path="/profile" 
                  element = {<Profile

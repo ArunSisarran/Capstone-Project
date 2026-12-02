@@ -176,11 +176,14 @@ const theme = createTheme({
     MuiFormHelperText: { styleOverrides: { root: { fontSize: v('text-sm'), marginInline: 0, minHeight: '1lh', color: v('color-muted') } } },
     MuiAlert: {
       styleOverrides: {
-        root: { borderRadius: 0, alignItems: 'center', color: tokens.ink, borderLeft: `${v('rule-bar')} solid currentColor` },
-        standardInfo: { backgroundColor: v('color-paper-2'), borderLeftColor: v('color-ink'), '& .MuiAlert-icon': { color: v('color-ink') } },
-        standardSuccess: { backgroundColor: tokens.haveSoft, borderLeftColor: tokens.have, '& .MuiAlert-icon': { color: tokens.have } },
-        standardWarning: { backgroundColor: tokens.missSoft, borderLeftColor: tokens.miss, '& .MuiAlert-icon': { color: tokens.miss } },
-        standardError: { backgroundColor: tokens.errorSoft, borderLeftColor: tokens.error, '& .MuiAlert-icon': { color: tokens.error } },
+        // mui 9 dropped the standardSuccess-style keys; it tags color and variant as separate classes -Arun
+        root: {
+          borderRadius: 0, alignItems: 'center', color: tokens.ink, borderLeft: `${v('rule-bar')} solid currentColor`,
+          '&.MuiAlert-standard.MuiAlert-colorInfo': { backgroundColor: v('color-paper-2'), borderLeftColor: v('color-ink'), '& .MuiAlert-icon': { color: v('color-ink') } },
+          '&.MuiAlert-standard.MuiAlert-colorSuccess': { backgroundColor: tokens.haveSoft, borderLeftColor: tokens.have, '& .MuiAlert-icon': { color: tokens.have } },
+          '&.MuiAlert-standard.MuiAlert-colorWarning': { backgroundColor: tokens.missSoft, borderLeftColor: tokens.miss, '& .MuiAlert-icon': { color: tokens.miss } },
+          '&.MuiAlert-standard.MuiAlert-colorError': { backgroundColor: tokens.errorSoft, borderLeftColor: tokens.error, '& .MuiAlert-icon': { color: tokens.error } },
+        },
       },
     },
     MuiTooltip: {

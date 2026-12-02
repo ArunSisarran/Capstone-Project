@@ -24,10 +24,10 @@
     row-gap: var(--space-lg);
 }
 
-/* the stage sits right, the copy and its action left -Arun */
+/* the stage sits right, the copy and its action left; stops short of the fold so how it works peeks in -Arun */
 @media (min-width: 900px){
     .home-hero{
-        min-height: calc(100svh - var(--nav-height));
+        min-height: calc(100svh - var(--nav-height) - 8rem);
         grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
         grid-template-rows: auto auto;
         grid-template-areas: "head stage" "actions stage";
@@ -182,7 +182,7 @@
     .home-how{
         grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
         column-gap: var(--space-2xl);
-        padding-block: var(--space-3xl) var(--section-gap);
+        padding-block: var(--space-lg) var(--section-gap);
     }
 }
 

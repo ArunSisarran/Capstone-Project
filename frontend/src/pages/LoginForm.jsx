@@ -49,6 +49,7 @@ function Login(){
                         })}/>
                     <PasswordField label="Password" autoComplete="current-password"
                         {...field("password", {required: "Enter your password"})}/>
+                    <Link to="/forgot-password" className="auth-form__forgot">Forgot your password?</Link>
                     {error && <Alert severity="error" role="alert">{error}</Alert>}
                     <Button type="submit" size="large" fullWidth disabled={isSubmitting}
                             endIcon={isSubmitting ? <CircularProgress size={18} color="inherit"/> : null}>

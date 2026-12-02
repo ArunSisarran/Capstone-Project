@@ -45,3 +45,21 @@
     .auth-page{ padding-block: var(--space-lg); }
     .auth-card{ padding: var(--space-lg); }
 }
+
+.auth-form__forgot{
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc(-1 * var(--space-sm)) calc(-1 * var(--space-xs));
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+}
+
+.auth-form__forgot:hover{ color: var(--color-accent-deep); }
+.auth-form__forgot:active{ color: var(--color-ink-2); }
