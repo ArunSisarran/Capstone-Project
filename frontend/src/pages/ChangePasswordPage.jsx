@@ -24,6 +24,13 @@ function ChangePassword(){
     const onSubmit = async ({current_password, new_password}) => {
         setError("");
         setSuccess(false);
+
+        //stop api calling if current password is same with new password - Irene
+        if (current_password === new_password){
+            setError("New password must be different with current password");
+            return;
+        }
+
         try{
             const response = await fetch(`${base_url}/users/me/password`, {
                 method: "PUT",
