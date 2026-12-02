@@ -10,12 +10,13 @@ import {base_url} from '../api/api.js'
 
 function ChangePassword(){
 
-    const {register, handleSubmit,reset,formState:{errors}}
+    const {register, handleSubmit,reset,formState:{errors,isSubmitting}}
      = useForm();
 
     
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     //calling api from frontend for login
     const onSubmit = async(passwordData) => {
@@ -25,6 +26,7 @@ function ChangePassword(){
     const savedToken = localStorage.getItem("token")
 
     try{
+        setLoading(true);
 
         const response = await fetch (
             `${base_url}/users/me/password`,
@@ -37,20 +39,25 @@ function ChangePassword(){
             body: JSON.stringify(passwordData),
         });  
 
-        const data = await response.json();
+        //unexpected JSON
+        const text = await response.text();
+
+        const result = text ? JSON.parse(text):{};
 
         console.log("Status:", response.status);
-        console.log("Backend Error:", data);
+        console.log("Backend Error:", result);
 
         if(!response.ok){
-            throw new Error("Failed to change password");
+            throw new Error(result.detail||"Failed to change password");
         }
 
-      reset();
       setSuccess(true);
+      reset();
 
     } catch (error){
          setError(error.message);
+    }finally{
+        setLoading(false);
     }
 
     
@@ -70,7 +77,7 @@ function ChangePassword(){
                     <input 
                         type = "password" 
                         placeholder="Enter Current Password"
-                        {...register("currentPassword",{
+                        {...register("current_password",{
                         required:"Current Password is required",
                         })}
                     />
@@ -82,7 +89,7 @@ function ChangePassword(){
                     <input 
                         type = "password" 
                         placeholder="Enter New Password"                          
-                        {...register("newPassword",{
+                        {...register("new_password",{
                             required:"Password is required",
                             minLength:{value: 8, message:"Must be 8 characters"},
                             pattern:{message:"Invalid password.Please re-enter!"},
@@ -97,11 +104,13 @@ function ChangePassword(){
                     <p style={{color:"green"}}> Change password successful!</p>
                 )}
                 {error && (
-                    <p style={{color:"red"}}> Change password failed!</p>
+                    <p style={{color:"red"}}>{error}</p>
                 )}
 
                 <div className="submit-container">
-                    <button type="submit">Update Password</button>
+                    <button type="submit" diabled={isSubmitting}>
+                     {isSubmitting ? "Updating Password..." : " Update Password"}  
+                    </button>
                 </div>
 
             </form>

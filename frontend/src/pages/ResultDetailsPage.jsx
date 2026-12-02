@@ -38,11 +38,15 @@ function ResultDetailsPage({result}){
     }));
 
     //get the text for the ingredient list
-    const ingredients_details = content 
+
+    //find the position of the word "Instructions"
+    const pos = content.indexOf("Instructions");
+
+    const ingredients_details = content
+        .slice(0,pos)  //remove after the word "instructions"
         .split(/\r?\n/)
         .filter(line => !line.includes(".") && line.trim()!=="") // remove the sentence include "." and empty line
-        .slice(1) // remove the first line since it is "instructions"
-        .slice(0, -1)
+        .slice(1) //remove the word "ingredients"
         .map((line, index) => ({
             step: index + 1,
             content: line.replace(/^[-\d.]+\s*/, "")
@@ -66,26 +70,35 @@ function ResultDetailsPage({result}){
            <Divider sx={{backgroundColor:"rgb(89,54,45)"}} />
             
             <div className="recipe-content">
-                <p>Cooking Time: {recipeContent.prep_time_minutes}</p>
+               {/**?     <div className ="cooking-time">
+                <h2>Cooking Time:</h2> <p> {recipeContent.prep_time_minutes}</p>
+                </div>*/} 
                 <div className="dietary-tag">
-                        Dietary-tag:
-                <ul style={{marginLeft:"7%"}}>
-                
-                {recipeContent.dietary_tags.map((dietaryTag)=>(
+                      <h2>  Dietary-tag:</h2>
+                {
+                    recipeContent.dietary_tags.length === 0 ? (
+                        <>
+                        <p className="dietaryTag">None</p>
+                        </>
+                    ):(
+                    <ul className="dietaryTag" style={{marginLeft:"7%"}}>
+                    {recipeContent.dietary_tags.map((dietaryTag)=>(
                     <li key={dietaryTag.id}>{dietaryTag.name}</li>
                ))}
                 </ul>
+                    )
+                }
                </div>
                 <div className="ingredient-lists">
-                    Ingredients:
-                    <ul style={{marginLeft:"7%"}}>
+                    <h2>Ingredients:</h2>
+                    <ul className = "ingredient" style={{marginLeft:"7%"}}>
                         {ingredients_details.map((ingredient)=>(
                             <li key={ingredients_details.step}>{ingredient.content}</li>
                         ))}
                     </ul>
                 </div>
-                <p>Instructions:</p>
-                <ol>{instructions_steps.map(step=>(
+                <h2>Instructions:</h2>
+                <ol className = "instruction">{instructions_steps.map(step=>(
                     <li key= {instructions_steps.step}>
                     {step.content}
                     </li>

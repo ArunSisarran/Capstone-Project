@@ -24,6 +24,7 @@ function ResetPassword(){
     
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [loading,setLoading] = useState(false);
 
     //calling api from frontend for login
     const onSubmit = async(data) => {
@@ -38,6 +39,8 @@ function ResetPassword(){
             new_password:data.new_password
         }
     try {
+        setLoading(true);
+
         const response = await fetch (
             `${base_url}/auth/reset-password`,
             {
@@ -51,20 +54,22 @@ function ResetPassword(){
         //if status is 204 no content
         if(response.status === 204){
             setSuccess(true);
-            navigate("/login")
+            //navigate("/login")
             reset();
         }
 
         const result = await response.json();
         
         if(!response.ok){
-            throw new Error("Failed!");
+            throw new Error(result.detail||"Reset Password Failed!");
             
         }
 
 
     } catch (error){
          setError(error.message);
+    }finally{
+        setLoading(false);
     }
         
     };
@@ -95,7 +100,11 @@ function ResetPassword(){
 
 
                 {success && (
-                    <p style={{color:"green"}}> Password reset successfully</p>
+                    <p style={{color:"green"}}> Reset Password successfully!</p>
+                )}
+
+                {error && (
+                    <p style={{color:"red"}}> {error}</p>
                 )}
 
                 <div className="submit-container">

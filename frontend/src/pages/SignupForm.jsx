@@ -5,41 +5,47 @@ import EmailIcon from '@mui/icons-material/Email';
 import LockIcon from '@mui/icons-material/Lock';
 import {Link, useNavigate} from 'react-router-dom'
 import '../css/Login-SignupForm.css'
+import {base_url} from '../api/api.js'
 import {useForm, Form} from 'react-hook-form'
 
 function Signup(){
-    const {register, handleSubmit, reset,formState: {errors},}
+    const {register, handleSubmit, reset,formState: {errors,isSubmitting},}
      = useForm()
 
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [loading,setLoading] = useState(false);
 
     const onSubmit = async(registerData) => {
 
-    try{
-        const response = await fetch (
-            "http://127.0.0.1:8000/auth/signup",
-            {
-            method : "POST",
-            headers:{
-                "Content-Type":"application/json",
-            },
-            body: JSON.stringify(registerData),
-        });
-    const data = await response.json();
+        try{
+            setLoading(true);
 
-    console.log("Status:", response.status);
-    console.log(data);
+            const response = await fetch (
+                `${base_url}/auth/signup`,
+                {
+                method : "POST",
+                headers:{
+                    "Content-Type":"application/json",
+                },
+                body: JSON.stringify(registerData),
+            });
+        const data = await response.json();
 
-        if(!response.ok){
-            throw new Error("Registration failed!");
-        }
+    // console.log("Status:", response.status);
+     //console.log(data);
 
-        reset();
+            if(!response.ok){
+                throw new Error(data.detail || "Registered Failed");
+            }
 
         setSuccess(true);
+        
+        reset();
     }catch (error){
         setError(error.message);
+    }finally{
+        setLoading(false);
     }
 
     };
@@ -86,10 +92,14 @@ function Signup(){
                     {success && (
                         <p style={{color:"green"}}> Registration successful!</p>
                     )}
-
+                    {error && (
+                        <p style={{color:"red"}}> {error}</p>
+                    )}
 
                     <div className="submit-container">
-                        <button type ="submit" className="submit">Sign Up</button>
+                        <button type ="submit" className="submit" disabled={isSubmitting}>
+                          {isSubmitting ? "Sign Up..." : "Sign Up"}  
+                        </button>
                     </div>
 
                     <div className="login-register">

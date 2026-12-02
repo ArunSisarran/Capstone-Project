@@ -9,14 +9,15 @@
     flex-direction: column;
     align-items: stretch;
     padding: 0.5%;
-
+    font-family: Georgia, serif;
+    font-size: 18px;
 }
 
 .resultpage .img-cover{
     width: 100%;
     aspect-ratio: 16/9;
     overflow: hidden;
-    padding: 5%;
+    padding: 7%;
 }
 
 .img-cover img{
@@ -29,15 +30,41 @@
     margin-top: 5%;
     width: 100%;
     box-sizing: border-box;
-    padding: 3%
-}
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 2rem;
 
-.recipe-content p{
-    line-height: 2;
 }
 
 .recipe-title h1{
     display: flex;
     justify-self: center;
     align-items: center;
+}
+
+.ingredient-lists .ingredient,
+.dietaryTag{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.7rem;
+    font-size: larger;
+    color:rgb(89,54,49)
+}
+
+.instruction{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0.7rem;
+    font-size: larger;
+    color:rgb(89,54,49);
+    line-height: 2;
+    margin-left: 4rem;
+}
+
+.recipe-content h2{
+    color:rgb(89,54,49)
 }

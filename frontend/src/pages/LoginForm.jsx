@@ -11,7 +11,7 @@ import {useAuth} from '../context/AuthContext'
 
 function Login(){
 
-    const {register, handleSubmit,reset,formState: {errors},}
+    const {register, handleSubmit,reset,formState: {errors,isSubmitting},}
      = useForm()
 
     const {login} = useAuth();
@@ -21,11 +21,15 @@ function Login(){
     
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
 
     //calling api from frontend for login
     const onSubmit = async(loginData) => {
 
     try {
+        setLoading(true);
+
         const response = await fetch (
             `${base_url}/auth/login`,
             {
@@ -39,7 +43,7 @@ function Login(){
         const data = await response.json();
 
         if(!response.ok){
-            throw new Error("Login failed!");
+            throw new Error(data.detail||"Invaild Email or Password!");
             
         }
 
@@ -50,6 +54,8 @@ function Login(){
         reset();
     } catch (error){
          setError(error.message);
+    }finally{
+        setLoading(false);
     }
         
     };
@@ -96,8 +102,15 @@ function Login(){
                     <p style={{color:"green"}}> Login successful!</p>
                 )}
 
+                {error && (
+                    <p style={{color:"red"}}> {error}</p>
+                )}
+
+
                 <div className="submit-container">
-                    <button type="submit">Login</button>
+                    <button type="submit"disabled={isSubmitting}>
+                        {isSubmitting ? "Login...": "Login"}    
+                    </button>
                 </div>
 
                 <div className="login-register">

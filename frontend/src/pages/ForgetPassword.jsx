@@ -16,11 +16,14 @@ function ForgetPassword(){
  
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     //calling api from frontend for login
     const onSubmit = async(emailData) => {
 
     try {
+        setLoading(true);
+
         const response = await fetch (
             `${base_url}/auth/forgot-password`,
             {
@@ -34,7 +37,7 @@ function ForgetPassword(){
         const data = await response.json();
 
         if(!response.ok){
-            throw new Error("Failed!");
+            throw new Error(data.detail||"Failed!");
             
         }
 
@@ -46,6 +49,8 @@ function ForgetPassword(){
         reset();
     } catch (error){
          setError(error.message);
+    }finally {
+        setLoading(false);
     }
         
     };
@@ -75,7 +80,10 @@ function ForgetPassword(){
 
 
                 {success && (
-                    <p style={{color:"green"}}>Resent Link has been sent to your email!</p>
+                    <p style={{color:"green"}}>If the email is registered, a resent Link has been sent!</p>
+                )}
+                {error && (
+                    <p style={{color:"red"}}>{error}</p>
                 )}
 
                 <div className="submit-container">

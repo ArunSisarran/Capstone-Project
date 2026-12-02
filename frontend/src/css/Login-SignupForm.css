@@ -1,6 +1,7 @@
 .page{
     display: flex;
     justify-content: center;
+    align-items: center;
      background-image:
         linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
         url(../assets/cooking.jpg);
@@ -8,8 +9,13 @@
     background-position: center;
     min-height: 100vh;
 }
+
 .page .container{
-    width: 385px;
+    width: 100%;
+    max-width: 385px;
+    box-sizing: border-box;
+    height: fit-content;
+    min-height: 250px;
     border: 2px solid rgb(89,54,49);
     background-color: rgb(243, 227, 210);
     border-radius: 8px;
