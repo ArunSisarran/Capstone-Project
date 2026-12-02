@@ -25,7 +25,7 @@ function ChangePassword(){
         setError("");
         setSuccess(false);
 
-        //stop api calling if current password is same with differnet password - Irene
+        //stop api calling if current password is same with new password - Irene
         if (current_password === new_password){
             setError("New password must be different with current password");
             return;
