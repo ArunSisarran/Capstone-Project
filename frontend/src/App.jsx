@@ -66,7 +66,14 @@ function App() {
                 
           />
 
-          <Route path="/result/:id" element={<ResultDetailsPage result = {result}/>} />
+          <Route path="/result/:id"
+                 element={<ResultDetailsPage
+                            result = {result}
+                            favorites = {favorites}
+                            setFavorites = {setFavorites}
+                            savedforlater = {savedforlater}
+                            setSavedForLater = {setSavedForLater}
+                            />} />
 
           <Route path="/login" element = {<Login />} />
 
