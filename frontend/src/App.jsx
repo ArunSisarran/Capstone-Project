@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import {BrowserRouter, Routes,Route} from 'react-router-dom'
+import {BrowserRouter, Routes,Route,Navigate} from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import ResultPage from './pages/ResultPage'
 import ResultDetailsPage from './pages/ResultDetailsPage'
@@ -16,6 +16,8 @@ import ForgotPassword from './pages/ForgotPasswordPage'
 import ResetPassword from './pages/ResetPasswordPage'
 
 import ProtectedRoute from './components/ProtectedRoute'
+import {useAuth} from './context/AuthContext'
+import {base_url} from './api/api.js'
 
 function App() {
   ///Uses Prop to store states
@@ -24,6 +26,21 @@ function App() {
   const [savedforlater, setSavedForLater] = useState([]);
 
   const [result,setResult] = useState([]);
+  const {token} = useAuth();
+
+  // hearts and bookmarks need the server lists on every page, not only after opening favorites -Arun
+  useEffect(() => {
+    if (!token) return;
+    let live = true;
+    for (const [kind, setList] of [["favorite", setFavorites], ["saved", setSavedForLater]]){
+      fetch(`${base_url}/saved-recipes?kind=${kind}&skip=0&limit=100`, {headers: {Authorization: `Bearer ${token}`}})
+        .then((res) => res.ok ? res.json() : Promise.reject(res.status))
+        .then((list) => { if (live) setList(list); })
+        .catch(() => {});
+    }
+    // logout or a new login drops the old user's lists -Arun
+    return () => { live = false; setFavorites([]); setSavedForLater([]); };
+  }, [token]);
 
 //sconst [token,setToken] = useState(null);
 
@@ -106,6 +123,8 @@ function App() {
                 />
 
                 </Route>
+
+          <Route path="*" element={<Navigate to="/" replace/>} />
 
       </Routes>
     </BrowserRouter>

@@ -1,4 +1,4 @@
-import {Link, useLocation} from 'react-router-dom'
+import {Link, useLocation, useNavigate} from 'react-router-dom'
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Tabs from '@mui/material/Tabs';
@@ -13,8 +13,9 @@ const TABS = [
 ];
 
 function AccountLayout({children}){
-    const {user, isLoggedIn, loading} = useAuth();
+    const {user, isLoggedIn, loading, logout} = useAuth();
     const {pathname} = useLocation();
+    const navigate = useNavigate();
     const email = user?.email || "";
 
     return (
@@ -32,6 +33,8 @@ function AccountLayout({children}){
                         <>
                             <Button variant="outlined" component={Link} to="/changeemail">Change email</Button>
                             <Button variant="outlined" component={Link} to="/changepassword">Change password</Button>
+                            {/* phones hide the navbar account menu, so log out lives here too -Arun */}
+                            <Button variant="text" onClick={() => { logout(); navigate("/"); }}>Log out</Button>
                         </>
                     ) : !loading && (
                         <Button component={Link} to="/login">Log in</Button>
