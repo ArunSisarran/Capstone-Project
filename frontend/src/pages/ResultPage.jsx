@@ -125,7 +125,7 @@ function ResultPage({favorites, setFavorites, savedforlater, setSavedForLater, r
     };
 
     const loading = url !== null && loaded.url !== url;
-    const more = !loading && loaded.more;
+    const more = url !== null && !loading && loaded.more;
     const moreBusy = loadingMore !== null && loadingMore === url;
     const failed = !loading && url !== null && loaded.failed;
     const recipes = url && !loading ? result : [];

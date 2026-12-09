@@ -113,6 +113,7 @@
 @media (max-width: 599px){
     .topbar{ grid-template-columns: minmax(0, 1fr) auto; min-height: 56px; }
     .topnav, .account__signup, .account__menu-button{ display: none !important; }
+    .brand__name{ font-size: var(--text-md); }
     /* keeps content clear of the fixed bottom bar -Arun */
     body{ padding-bottom: calc(var(--bottomnav-height) + var(--rule-bar) + env(safe-area-inset-bottom, 0px)); }
 }
