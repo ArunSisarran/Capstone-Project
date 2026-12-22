@@ -201,9 +201,28 @@ docker-compose.yml
 
 ## Running it locally
 
-You need Python 3, Node.js, a PostgreSQL database and a Gemini API key.
+### Requirements
 
-One-time setup, from the repo root:
+| Need | Version or note |
+|---|---|
+| Python | 3.12 or newer (the Docker images use 3.12) |
+| Node.js | 20.19+ or 22.12+ (required by Vite 8), with npm |
+| PostgreSQL | Any recent version, local or hosted (the live site uses Supabase) |
+| Gemini API key | From [Google AI Studio](https://aistudio.google.com/apikey). Optional: without one, start the vision service with `--vlm off` and scans use YOLO alone |
+| Hardware | Any recent laptop runs the app; the vision model runs on CPU. |
+| OS | Developed on macOS and Linux. On Windows, use WSL or Docker |
+
+### Dependencies
+
+All dependencies are pinned in the project's own files, and the setup commands below install them:
+
+- `backend/requirements.txt`: FastAPI, Uvicorn, SQLAlchemy, Alembic, Pydantic, psycopg2, python-jose, passlib and bcrypt, SlowAPI.
+- `VisionModel/requirements.txt`: PyTorch and Ultralytics.
+- `frontend/package.json`: React, React Router, MUI, React Hook Form, Vite and ESLint.
+
+### Setup
+
+One-time install, from the repo root:
 
 ```sh
 python3 -m venv venv
@@ -225,7 +244,9 @@ Create the tables and import the recipe library (run from `backend/`):
 SSL_CERT_FILE=$(../venv/bin/python -m certifi) ../venv/bin/python -m scripts.import_themealdb --commit --yes
 ```
 
-Then start the three services, each in its own terminal, from the repo root:
+### Running
+
+Start the three services, each in its own terminal, from the repo root:
 
 ```sh
 (cd VisionModel && SSL_CERT_FILE=$(../venv/bin/python -m certifi) ../venv/bin/python serve.py --port 8001)
@@ -233,7 +254,7 @@ Then start the three services, each in its own terminal, from the repo root:
 (cd frontend && npm run dev)
 ```
 
-Open http://localhost:5173.
+Open http://localhost:5173, take or upload a fridge photo (or use `VisionModel/demo pics/fridge.jpg`), check the ingredient list and pick a recipe. See [What the website does](#what-the-website-does) for the full flow.
 
 | Service | Address |
 |---|---|
